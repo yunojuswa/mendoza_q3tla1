@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Submitted Information</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Styles for the output page */
+        .output-data {
+            font-size: 1.1em;
+        }
+        .output-data p {
+            padding: 8px 0;
+            border-bottom: 1px dotted #e0e0e0;
+        }
+        .output-data strong {
+            display: inline-block;
+            width: 200px;
+            color: #333;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <section class="cardtitle">
+            <h1>Submitted Information</h1>
+        </section>
+
+        <section class="card">
+            <div class="output-data" id="outputContainer">
+                <p><strong>Note:</strong> Data is displayed here by parsing the URL query string using JavaScript. This method requires the form in `form.html` to use `method="get"`.</p>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        // Function to parse the URL query string
+        function getQueryParameters() {
+            const params = {};
+            // Get the URL search part (e.g., "?key1=value1&key2=value2")
+            const queryString = window.location.search.substring(1); 
+            
+            // Split into key=value pairs
+            const regex = /([^&=]+)=([^&]*)/g;
+            let m;
+            while (m = regex.exec(queryString)) {
+                // Decode URI components and store in the params object
+                params[decodeURIComponent(m[1])] = decodeURIComponent(m[2]).replace(/\+/g, ' ');
+            }
+            return params;
+        }
+
+        // Function to display the data
+        function displayData() {
+            const data = getQueryParameters();
+            const container = document.getElementById('outputContainer');
+            
+            // Check if there's any data
+            if (Object.keys(data).length === 0) {
+                container.innerHTML = '<p>No data submitted or form was not submitted via GET method.</p>';
+                return;
+            }
+
+            // Map form names to user-friendly labels and determine order
+            const displayMap = {
+                // Personal Info
+                'firstName': 'First Name',
+                'middleName': 'Middle Name',
+                'lastName': 'Last Name',
+                'dob': 'Date of Birth',
+                'birthLocation': 'Birth Location',
+                'gender': 'Sex/Gender',
+                'civilStatus': 'Civil Status',
+                'nationality': 'Nationality',
+                'religion': 'Religion',
+                // Contact Info
+                'contactNumber': 'Contact Number',
+                'emailAddress': 'Email Address',
+                'homeAddress': 'Home Address',
+                // Emergency Contact Info (Combining into one line for neatness)
+                'ecName': 'Emergency Contact Name',
+                'ecRelationship': 'Emergency Contact Relationship',
+                'ecContactNumber': 'Emergency Contact Number',
+                // Account Info
+                'username': 'Username'
+                // Password and Confirm Password are intentionally excluded
+            };
+
+            let htmlContent = '<h2>Personal Details</h2>';
+            
+            for (const key in displayMap) {
+                if (data.hasOwnProperty(key)) {
+                    // Special handling for Name grouping
+                    if (key === 'firstName') {
+                        const fullName = `${data.firstName} ${data.middleName || ''} ${data.lastName}`;
+                        htmlContent += `<p><strong>Full Name:</strong> ${fullName.trim()}</p>`;
+                        // Skip middle and last name as they are combined
+                        delete data.middleName; 
+                        delete data.lastName;
+                    } 
+                    // Special handling for Emergency Contact grouping
+                    else if (key === 'ecName') {
+                         const ecDetails = `${data.ecName} (${data.ecRelationship}), ${data.ecContactNumber}`;
+                         htmlContent += `<p><strong>Emergency Contact:</strong> ${ecDetails}</p>`;
+                         // Skip other EC fields
+                         delete data.ecRelationship; 
+                         delete data.ecContactNumber;
+                    }
+                    // Skip if already processed or if it's the photo file input (which doesn't transfer file data)
+                    else if (key !== 'middleName' && key !== 'lastName' && key !== 'ecRelationship' && key !== 'ecContactNumber' && key !== 'photo') {
+                        htmlContent += `<p><strong>${displayMap[key]}:</strong> ${data[key]}</p>`;
+                    }
+                }
+            }
+            
+            // Add a note about the photo
+            htmlContent += '<p><strong>Photo:</strong> The actual file data is not transferred via this GET method.</p>';
+            
+            container.innerHTML = htmlContent;
+        }
+
+        displayData();
+    </script>
+</body>
+
+</html>

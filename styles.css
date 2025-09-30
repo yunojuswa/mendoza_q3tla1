@@ -1,0 +1,159 @@
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #bddbf0e6;
+    background-attachment: fixed;
+    background-size: cover;
+    color: #333;
+    line-height: 1.6;
+    font-family: Arial, sans-serif;
+}
+
+main {
+    max-width: 900px;
+    margin: 9rem auto 2rem;
+    padding: 1rem;
+}
+
+/* Card Styles */
+.cardtitle {
+    color: #d0d0d0;
+    background-color: #96b3d8;
+    padding: 1.5rem;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    border: solid 4px #5583c7;
+    position: relative;
+    z-index: 2;
+}
+
+.cardtitle h1 {
+    color: #fff;
+    font-weight: 700;
+    font-size: 30px;
+}
+
+.cardtitle a {
+    color: #d0d0d0;
+    text-decoration: none;
+    background-color: transparent;
+    font-weight: 600;
+}
+
+.card,
+.cardpic {
+    background: #fff;
+    padding: 1.5rem;
+    margin-top: -1.2rem;
+    margin-bottom: 1.5rem;
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    border: solid 4px #e9e9e9;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 1;
+}
+
+.card p,
+.cardpic h6 {
+    margin-bottom: 20px;
+}
+
+.card a,
+.cardpic a {
+    color: #00693c;
+    text-decoration: none;
+    background-color: transparent;
+    font-weight: 600;
+}
+
+.card ul {
+    margin-left: 1.5rem;
+    padding-left: 1rem;
+    list-style-type: disc;
+}
+
+.card li {
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+.cardpic img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    margin: 0 auto;
+    border-radius: 10px;
+    border: solid 3px #2e7d32;
+    display: block;
+}
+
+/* Form Styles */
+.card form > div {
+    margin-bottom: 15px;
+    padding: 5px 0;
+    border-bottom: 1px dashed #ccc;
+}
+
+.card form > div:last-child {
+    border-bottom: none;
+}
+
+.card label {
+    display: inline-block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.card input[type="text"],
+.card input[type="number"],
+.card input[type="email"],
+.card input[type="date"],
+.card input[type="file"],
+.card input[type="password"],
+.card select,
+.card textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    margin-top: 5px;
+}
+
+.card textarea {
+    resize: vertical;
+}
+
+.radio-group label,
+.radio-group input {
+    display: inline;
+    width: auto;
+    margin-right: 15px;
+}
+
+.radio-group {
+    margin-top: 5px;
+}
+
+.card button {
+    background-color: #5583c7;
+    color: #fff;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    margin-top: 10px;
+    transition: background-color 0.3s;
+}
+
+.card button:hover {
+    background-color: #3b68b3;
+}
